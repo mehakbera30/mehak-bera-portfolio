@@ -54,7 +54,7 @@ export default function Navbar({
             rel="noreferrer"
             className="px-4 py-2 rounded-full bg-[#d89b52] text-[#14100d] font-bold hover:opacity-90 transition-opacity"
           >
-            Resume &#8599;
+            Resume
           </a>
           <button
             type="button"
