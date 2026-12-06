@@ -115,7 +115,7 @@ export default function Contact() {
               </span>
 
               <span className="text-[#d89b52] font-semibold">
-                Open Google Drive &#8599;
+                Open Google Drive 
               </span>
             </a>
 
@@ -132,7 +132,7 @@ export default function Contact() {
               </span>
 
               <span className="text-[#d89b52]">
-                {PROFILE.githubHandle} &#8599;
+                {PROFILE.githubHandle} 
               </span>
             </a>
 
@@ -149,7 +149,7 @@ export default function Contact() {
               </span>
 
               <span className="text-[#d89b52]">
-                {PROFILE.name} &#8599;
+                {PROFILE.name}
               </span>
             </a>
 
@@ -166,7 +166,7 @@ export default function Contact() {
               </span>
 
               <span className="text-[#d89b52]">
-                {PROFILE.leetcodeHandle} &#8599;
+                {PROFILE.leetcodeHandle}
               </span>
             </a>
 
