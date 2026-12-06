@@ -20,9 +20,13 @@ export default function Navbar({
       <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-4">
         <Link
           to="/"
-          className="flex items-center gap-2.5 font-semibold text-xl sm:text-2xl tracking-tight text-[#f5ead9]"
+          className="flex items-center gap-3 font-semibold text-xl sm:text-2xl tracking-tight text-[#f5ead9]"
         >
-          <span className="font-mono text-[#d89b52]">&lt;/&gt;</span>
+          <img
+            src="/images/mb-logo.jpg"
+            alt="Mehak Bera MB Logo"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-cover border border-[#d89b52]/40 shrink-0"
+          />
           <span className="font-serif">Mehak Bera</span>
         </Link>
 
@@ -50,7 +54,7 @@ export default function Navbar({
             rel="noreferrer"
             className="px-4 py-2 rounded-full bg-[#d89b52] text-[#14100d] font-bold hover:opacity-90 transition-opacity"
           >
-            Resume
+            Resume &#8599;
           </a>
           <button
             type="button"
