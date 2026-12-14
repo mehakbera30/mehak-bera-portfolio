@@ -112,11 +112,45 @@ export function TechLogo({ name, className = 'w-7 h-7' }) {
         </svg>
       );
     case 'CSS':
+    case 'Tailwind CSS':
     case 'Tailwind CSS 4':
       return (
         <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
           <path d="m4 3 1.5 16.2L12 21l6.5-1.8L20 3H4Z" fill="#1572B6" />
           <text x="12" y="15" textAnchor="middle" fill="#fff" fontSize="8" fontWeight="800" fontFamily="monospace">3</text>
+        </svg>
+      );
+    case 'TypeScript':
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="3" fill="#3178C6" />
+          <text x="12.5" y="17.5" textAnchor="middle" fill="#fff" fontSize="9.5" fontWeight="800" fontFamily="monospace">TS</text>
+        </svg>
+      );
+    case 'Java':
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="4" fill="#1c1612" stroke="#f89820" strokeOpacity="0.5" />
+          <text x="12" y="15.5" textAnchor="middle" fill="#f89820" fontSize="8" fontWeight="800" fontFamily="monospace">JAVA</text>
+        </svg>
+      );
+    case 'Docker':
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <rect x="5" y="9" width="3" height="2.6" fill="#2496ED" />
+          <rect x="8.8" y="9" width="3" height="2.6" fill="#2496ED" />
+          <rect x="12.6" y="9" width="3" height="2.6" fill="#2496ED" />
+          <rect x="8.8" y="5.8" width="3" height="2.6" fill="#2496ED" />
+          <rect x="12.6" y="5.8" width="3" height="2.6" fill="#2496ED" />
+          <path d="M2.5 13h16.5c1.5 0 2.7-.8 3-2 .8.5 1.3 1.4.8 2.6-.9 2.7-3.6 4.9-8 4.9-5.6 0-10-2.1-12.3-5.5Z" fill="#2496ED" />
+        </svg>
+      );
+    case 'Redis':
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <ellipse cx="12" cy="7.5" rx="8" ry="3" fill="#DC382D" />
+          <path d="M4 11.5c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="#DC382D" strokeWidth="2" />
+          <path d="M4 15.5c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="#DC382D" strokeWidth="2" />
         </svg>
       );
     case 'Vite':
@@ -145,6 +179,7 @@ export function TechLogo({ name, className = 'w-7 h-7' }) {
         </svg>
       );
     case 'AWS':
+    case 'AWS (Basics)':
       return (
         <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
           <text x="12" y="13" textAnchor="middle" fill="#FF9900" fontSize="8" fontWeight="800" fontFamily="monospace">AWS</text>

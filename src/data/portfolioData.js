@@ -25,27 +25,92 @@ export const PROJECTS = [
     status: 'Live Deployed',
     category: 'Full-Stack',
     isLive: true,
-    title: 'WithUSync (CareConnect)',
+    title: 'WithUSync',
     tagline: 'MERN Healthcare Management Portal',
+    myRole: 'Solo project: designed, built, and deployed the full stack.',
 
     summary:
-      'MERN-stack healthcare portal connecting patients and doctors across three roles—featuring appointment management, patient records, prescriptions, vitals, and Cloudinary report uploads.',
+      'MERN-stack healthcare portal connecting patients, doctors, and admins across three role-scoped dashboards with appointments, prescriptions, vitals, and Cloudinary report uploads.',
 
     liveUrl: 'https://with-u-sync.vercel.app',
     repoUrl: 'https://github.com/mehakbera30/With-u-Sync',
     healthUrl: 'https://with-u-sync.onrender.com/api/health',
+    videoUrl: '',
+    wakeUpWarning: 'First load may take up to 60s while the free Render server wakes up.',
 
-    stack: [
-      'React 19',
-      'Vite',
-      'React Router 7',
-      'Tailwind CSS 4',
-      'Node.js',
-      'Express 5',
-      'Mongoose 9',
-      'MongoDB',
-      'JWT + OTP',
-      'Cloudinary',
+    // Optional: add test Patient/Doctor credentials here when ready for recruiters
+    demoLogin: {
+      note: 'Want to explore without registering? Use the test credentials below or sign up with OTP.',
+      accounts: [
+        // Example once created on your live app:
+        // { role: 'Patient', email: 'patient.demo@example.com', password: 'DemoPassword123' },
+        // { role: 'Doctor', email: 'doctor.demo@example.com', password: 'DemoPassword123' },
+      ],
+    },
+
+    // Drop real screenshots in public/images/projects/ and set src paths below
+    coverImage: '',
+    coverAlt: 'WithUSync patient and doctor healthcare dashboard preview',
+    previewTags: ['Patient Dashboard', 'Doctor Workspace', 'Admin Console'],
+    screenshots: [
+      {
+        src: '',
+        caption: "Doctor dashboard: today's appointments and patient queue",
+        placeholderHint: 'public/images/projects/withusync-doctor-dashboard.png',
+      },
+      {
+        src: '',
+        caption: 'Patient portal: appointment booking and calendar view',
+        placeholderHint: 'public/images/projects/withusync-patient-portal.png',
+      },
+      {
+        src: '',
+        caption: 'Prescription form with multiple medicines, dosage, and vitals',
+        placeholderHint: 'public/images/projects/withusync-prescription-form.png',
+      },
+      {
+        src: '',
+        caption: 'Admin console: platform statistics and doctor approval workflow',
+        placeholderHint: 'public/images/projects/withusync-admin-stats.png',
+      },
+    ],
+    demoVideo: {
+      src: '',
+      caption: '20–30s walkthrough: booking an appointment as a patient and seeing it appear on the doctor dashboard',
+      placeholderHint: 'public/images/projects/withusync-flow.mp4 or .gif',
+    },
+
+    highlights: [
+      '3 separate dashboards (Patient, Doctor, Admin) with strict role-based access control',
+      'Secure authentication using JWT, bcrypt, and OTP verification, plus rate limiting',
+      'Medical report uploads (PDF, JPG, PNG up to 5 MB) stored on Cloudinary',
+      '8 Mongoose models covering appointments, prescriptions, vitals, and notifications',
+    ],
+
+    challenge: {
+      problem:
+        "Doctors should only inspect their own assigned patients' records, so a plain login check wasn't enough.",
+      solution:
+        'Added protect/authorize RBAC middleware and verified doctor-patient assignment before every sensitive route.',
+      learning:
+        'Authentication (who you are) and authorization (what records you can access) are separate problems that must both be enforced.',
+    },
+
+    // 5 concise tags displayed on cards
+    stack: ['React 19', 'Node.js', 'Express 5', 'MongoDB', 'Cloudinary'],
+    stackGroups: [
+      {
+        label: 'Frontend',
+        items: ['React 19', 'Vite', 'React Router 7', 'Tailwind CSS 4'],
+      },
+      {
+        label: 'Backend',
+        items: ['Node.js', 'Express 5', 'Mongoose 9', 'MongoDB', 'JWT + OTP'],
+      },
+      {
+        label: 'Services & Hosting',
+        items: ['Cloudinary', 'Vercel', 'Render', 'SMTP / Twilio'],
+      },
     ],
 
     architecture: [
@@ -108,67 +173,118 @@ export const PROJECTS = [
       'Backend runs on a free Render instance; the first request after inactivity can take 30–60s to wake up.',
   },
 
-  // CHANGED: Project 2 - CodeRound
-  // Replaced Cloud-Based Financial Cost Optimization
+  // Project 2: CodeRound
   {
     slug: 'coderound',
     status: 'In Development',
     category: 'AI & Systems',
     isLive: false,
-    title: 'CodeRound – AI-Powered Technical Hiring Platform',
-    tagline: 'Collaborative Coding & Intelligent Technical Assessments',
+    title: 'CodeRound',
+    tagline: 'AI-Powered Technical Hiring Platform',
+    myRole:
+      'Solo, in progress: built the collaborative Monaco editor, Redis + BullMQ job queue, and Docker execution engine.',
 
     summary:
-      'A technical hiring platform featuring real-time collaborative coding, isolated code execution, automated test-case evaluation, and interactive interviewer-candidate sessions, with planned AI-assisted assessments.',
+      'Technical hiring platform featuring a real-time collaborative code editor, isolated Docker code execution, and automated test-case evaluation—with AI-assisted assessments planned next.',
 
-    stack: [
-      'React',
-      'TypeScript',
-      'Node.js',
-      'MongoDB',
-      'Redis',
-      'BullMQ',
-      'Docker',
-      'WebSockets',
-      'Monaco Editor',
+    liveUrl: '',
+    // Add your CodeRound GitHub URL when published
+    repoUrl: '',
+    videoUrl: '',
+
+    coverImage: '',
+    coverAlt: 'CodeRound system architecture diagram: Client to Queue to Worker to Docker',
+    hasArchitectureDiagram: true,
+    previewTags: ['Monaco Editor', 'Redis + BullMQ', 'Docker Sandbox'],
+    screenshots: [
+      {
+        src: '',
+        caption: 'Collaborative Monaco code editor with real-time WebSocket sync',
+        placeholderHint: 'public/images/projects/coderound-editor.png',
+      },
+      {
+        src: '',
+        caption: 'Automated test-case evaluation, compiler output, and execution metrics',
+        placeholderHint: 'public/images/projects/coderound-results.png',
+      },
+    ],
+
+    highlights: [
+      'Runs user code in isolated Docker containers with strict time and memory limits',
+      'Supports C++, Java, and Python with automated test-case evaluation',
+      'Asynchronous job queue powered by Redis + BullMQ and dedicated workers',
+    ],
+
+    roadmap: {
+      done: [
+        'Real-time collaborative code editor (Monaco Editor + WebSockets)',
+        'Isolated Docker execution for C++, Java, and Python with time & memory caps',
+        'Distributed submission queue using Redis + BullMQ execution workers',
+        'Automated test-case evaluation with compiler diagnostics & submission history',
+      ],
+      next: [
+        'AI-assisted problem and assessment generation',
+        'Adaptive interview follow-up questions',
+        'AI code analysis and structured candidate evaluation reports',
+      ],
+    },
+
+    challenge: {
+      problem:
+        'Running untrusted candidate code directly on the application server risks infinite loops, crashes, or resource exhaustion.',
+      solution:
+        'Decoupled submissions through a Redis + BullMQ job queue and executed C++, Java, and Python inside isolated Docker containers with CPU, memory, and timeout limits.',
+      learning:
+        'Asynchronous job queuing paired with container isolation keeps the live interview session responsive and protects the host environment.',
+    },
+
+    stack: ['React', 'TypeScript', 'Node.js', 'Redis', 'Docker'],
+    stackGroups: [
+      {
+        label: 'Frontend',
+        items: ['React', 'TypeScript', 'Monaco Editor'],
+      },
+      {
+        label: 'Backend',
+        items: ['Node.js', 'MongoDB', 'WebSockets'],
+      },
+      {
+        label: 'Services & Execution',
+        items: ['Redis', 'BullMQ', 'Docker'],
+      },
     ],
 
     architecture: [
       {
         step: '1. Collaborative Coding Environment',
         detail:
-          'Real-time shared code editor enabling interviewers and candidates to collaborate during technical interviews.',
+          'Real-time shared Monaco editor over WebSockets enabling interviewers and candidates to code together.',
       },
       {
-        step: '2. Code Execution Engine',
+        step: '2. Distributed Job Queue (Redis + BullMQ)',
         detail:
-          'Docker-based isolated execution environment supporting C++, Java, and Python with resource and execution time limits.',
+          'Queues code submissions asynchronously and dispatches jobs to dedicated execution workers.',
       },
       {
-        step: '3. Distributed Job Processing',
+        step: '3. Isolated Docker Execution Engine',
         detail:
-          'Redis and BullMQ manage code submission queues and asynchronous execution through dedicated workers.',
+          'Runs C++, Java, and Python inside sandboxed containers with execution time and memory limits.',
       },
       {
-        step: '4. Automated Code Evaluation',
+        step: '4. Automated Test-Case Evaluation',
         detail:
-          'Evaluates code submissions against test cases and provides execution results, compiler diagnostics, and submission history.',
+          'Checks outputs against test cases and returns pass/fail status, compiler diagnostics, and runtime.',
       },
-      {
-        step: '5. AI-Assisted Interview Intelligence',
-        detail:
-          'Planned AI integration for assessment generation, adaptive follow-up questions, code analysis, and structured candidate evaluation.',
-      },
-    ], // FIXED: Closed CodeRound architecture array
+    ],
 
     roles: [],
     models: [],
 
     note:
-      'An ongoing full-stack engineering project exploring distributed systems, secure code execution, real-time collaboration, and AI-powered technical hiring.',
-  }, // FIXED: Closed CodeRound project object
+      'In Development: core collaborative editor, Redis + BullMQ queue, and Docker execution engine are built; AI-assisted evaluation features are planned next.',
+  },
 
-  // FIXED: Project 3 - AidNexus is now a separate project
+  // Project 3: AidNexus
   {
     slug: 'aidnexus',
     status: 'Team Full-Stack Project',
@@ -176,35 +292,77 @@ export const PROJECTS = [
     isLive: false,
     title: 'AidNexus',
     tagline: 'Student Assistance Platform',
+    // Update with exact team size & page/route counts when ready
+    myRole:
+      'Team project: built the student module (React UI + connected it to Express/MongoDB REST APIs).',
 
     summary:
       'Collaborative MERN-stack student assistance platform where I built the student module and connected frontend workflows to Express.js and MongoDB REST APIs.',
 
-    stack: [
-      'React.js',
-      'JavaScript',
-      'Node.js',
-      'Express.js',
-      'MongoDB',
-      'REST APIs',
-      'GitHub',
+    liveUrl: '',
+    // Add your AidNexus GitHub repository URL here
+    repoUrl: '',
+    videoUrl: '',
+
+    coverImage: '',
+    coverAlt: 'AidNexus student assistance module preview',
+    previewTags: ['Student Module UI', 'Express REST APIs', 'MongoDB'],
+    screenshots: [
+      {
+        src: '',
+        caption: 'Student module dashboard and assistance request overview',
+        placeholderHint: 'public/images/projects/aidnexus-student-dashboard.png',
+      },
+      {
+        src: '',
+        caption: 'Student request submission workflow connected to Express/MongoDB APIs',
+        placeholderHint: 'public/images/projects/aidnexus-request-form.png',
+      },
+    ],
+
+    highlights: [
+      'Built the student-facing module UI in React.js as part of a collaborative team',
+      'Connected student workflows to Express.js and MongoDB REST APIs',
+      'Coordinated API payload contracts, Git branching, and PR reviews on GitHub',
+    ],
+
+    challenge: {
+      problem:
+        'Frontend student views and backend API routes were developed in parallel by teammates, creating integration risks when payload shapes changed.',
+      solution:
+        'Agreed on REST endpoint paths and JSON request/response schemas early, then verified each integration via GitHub branches and pull requests.',
+      learning:
+        'Clear, shared API contracts and consistent error formats prevent integration bottlenecks in team projects.',
+    },
+
+    stack: ['React.js', 'JavaScript', 'Node.js', 'Express.js', 'MongoDB'],
+    stackGroups: [
+      {
+        label: 'Frontend',
+        items: ['React.js', 'JavaScript'],
+      },
+      {
+        label: 'Backend',
+        items: ['Node.js', 'Express.js', 'MongoDB', 'REST APIs'],
+      },
+      {
+        label: 'Collaboration',
+        items: ['Git', 'GitHub'],
+      },
     ],
 
     architecture: [
       {
         step: '1. Student Module UI',
-        detail:
-          'Built responsive student-facing workflows and views in React.js',
+        detail: 'Built responsive student-facing workflows and views in React.js',
       },
       {
         step: '2. Backend & REST APIs',
-        detail:
-          'Integrated Express.js routes and MongoDB persistence for student records and requests',
+        detail: 'Integrated Express.js routes and MongoDB persistence for student records and requests',
       },
       {
         step: '3. Team Collaboration',
-        detail:
-          'Coordinated API contracts, branching, and code reviews via Git & GitHub',
+        detail: 'Coordinated API contracts, branching, and code reviews via Git & GitHub',
       },
     ],
 
@@ -214,7 +372,7 @@ export const PROJECTS = [
     note:
       'Academic team full-stack project focused on student assistance and clean API integration.',
   },
-]; // FIXED: Properly closed PROJECTS array
+];
 
 
 // Technical Toolkit

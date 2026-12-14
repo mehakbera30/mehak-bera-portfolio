@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PROFILE, PROJECTS, TOOLKIT, ACHIEVEMENTS } from '../data/portfolioData.js';
 import Footer from '../components/Footer.jsx';
+import ProjectCover from '../components/ProjectCover.jsx';
 import {
   CodeChefLogo,
   GitHubLogo,
@@ -172,34 +173,95 @@ export default function Home() {
                 project.isLive ? 'border-[#d89b52]/40' : 'border-[#f5ead9]/15'
               }`}
             >
-              <div className="space-y-2.5">
-                <span className={`font-mono text-xs ${project.isLive ? 'text-emerald-400' : 'text-[#d89b52]'}`}>
-                  {project.isLive
-                    ? `• ${project.status.toUpperCase()}`
-                    : `${project.status.toUpperCase()} • ${project.category.toUpperCase()}`}
-                </span>
-                <div className="flex items-center gap-3">
-                  {project.slug === 'with-u-sync' && (
-                    <img
-                      src="/images/withusync-logo.png"
-                      alt="WithUSync logo"
-                      className="w-9 h-9 rounded-lg object-contain bg-white/95 p-1 shrink-0"
-                    />
+              <div className="space-y-3">
+                <ProjectCover project={project} />
+
+                <div className="space-y-2 pt-1">
+                  <span className={`block font-mono text-xs ${project.isLive ? 'text-emerald-400' : 'text-[#d89b52]'}`}>
+                    {project.isLive
+                      ? `• ${project.status.toUpperCase()} • ${project.category.toUpperCase()}`
+                      : `${project.status.toUpperCase()} • ${project.category.toUpperCase()}`}
+                  </span>
+                  <div className="flex items-center gap-3">
+                    {project.slug === 'with-u-sync' && (
+                      <img
+                        src="/images/withusync-logo.png"
+                        alt="WithUSync logo"
+                        className="w-8 h-8 rounded-lg object-contain bg-white/95 p-1 shrink-0"
+                      />
+                    )}
+                    <div>
+                      <h3 className="font-serif text-xl sm:text-2xl font-bold leading-tight">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs text-[#d89b52]">{project.tagline}</p>
+                    </div>
+                  </div>
+
+                  {project.myRole && (
+                    <p className="text-xs text-[#dfd2c2] bg-[#14100d]/85 border border-[#f5ead9]/12 rounded-lg px-3 py-2">
+                      <strong className="text-[#d89b52]">My Role:</strong> {project.myRole}
+                    </p>
                   )}
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold">{project.title}</h3>
+
+                  <p className="text-sm text-[#c7b8a7] leading-relaxed">{project.summary}</p>
                 </div>
-                <p className="text-sm text-[#c7b8a7] leading-relaxed">{project.summary}</p>
+
+                {project.stack?.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {project.stack.slice(0, 5).map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 rounded-md bg-[#14100d] border border-[#f5ead9]/15 font-mono text-[11px] text-[#d6c7b4]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
-              <Link
-                to={`/projects/${project.slug}`}
-                className={`self-start px-4 py-2 rounded-lg bg-[#14100d]/85 border text-xs sm:text-sm font-semibold ${
-                  project.isLive
-                    ? 'border-[#d89b52] text-[#d89b52]'
-                    : 'border-[#f5ead9]/20 text-[#f5ead9]'
-                }`}
-              >
-                Case study
-              </Link>
+
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link
+                    to={`/projects/${project.slug}`}
+                    className={`px-4 py-2 rounded-lg bg-[#14100d]/85 border text-xs sm:text-sm font-semibold ${
+                      project.isLive
+                        ? 'border-[#d89b52] text-[#d89b52]'
+                        : 'border-[#f5ead9]/20 text-[#f5ead9]'
+                    }`}
+                  >
+                    Case study &rarr;
+                  </Link>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-4 py-2 rounded-lg bg-[#d89b52] text-[#14100d] text-xs sm:text-sm font-bold"
+                    >
+                      Live Demo &#8599;
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${project.title} GitHub repository`}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#14100d]/85 border border-[#f5ead9]/20 text-xs text-[#d6c7b4] hover:border-[#d89b52]"
+                    >
+                      <GitHubLogo className="w-3.5 h-3.5" />
+                      <span>GitHub</span>
+                    </a>
+                  )}
+                </div>
+                {project.wakeUpWarning && (
+                  <p className="text-[11px] text-[#b5a594] leading-snug">
+                    {project.wakeUpWarning}
+                  </p>
+                )}
+              </div>
             </article>
           ))}
         </div>
