@@ -1,6 +1,7 @@
+import { PROJECTS } from '../components/projects/index.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PROFILE, PROJECTS, TOOLKIT, ACHIEVEMENTS } from '../data/portfolioData.js';
+import { PROFILE, TOOLKIT, ACHIEVEMENTS } from '../data/portfolioData.js';
 import Footer from '../components/Footer.jsx';
 import ProjectCover from '../components/ProjectCover.jsx';
 import {
@@ -166,7 +167,7 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {PROJECTS.map((project) => (
+          {PROJECTS.filter(project => project.featured).map((project) => (
             <article
               key={project.slug}
               className={`p-6 rounded-2xl bg-[#1c1612]/80 backdrop-blur-md border flex flex-col justify-between gap-5 ${

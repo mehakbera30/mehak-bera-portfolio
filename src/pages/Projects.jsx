@@ -1,6 +1,7 @@
+import { PROJECTS } from '../components/projects/index.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PROJECTS } from '../data/portfolioData.js';
+
 import { GitHubLogo } from '../components/BrandLogos.jsx';
 import ProjectCover from '../components/ProjectCover.jsx';
 import Footer from '../components/Footer.jsx';
@@ -47,20 +48,20 @@ export default function Projects() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
         {visibleProjects.map((project) => (
-          <article
-            key={project.slug}
-            className={`p-6 sm:p-7 rounded-2xl bg-[#1c1612]/90 backdrop-blur-md border flex flex-col justify-between gap-5 ${
-              project.isLive
-                ? 'md:col-span-2 border-[#d89b52]/40'
-                : 'border-[#f5ead9]/15'
-            }`}
-          >
-            <div className={`grid gap-6 ${project.isLive ? 'lg:grid-cols-12 lg:items-center' : 'grid-cols-1'}`}>
-              <div className={project.isLive ? 'lg:col-span-5' : ''}>
-                <ProjectCover project={project} />
-              </div>
+         <article
+           key={project.slug}
+              className={`p-6 sm:p-7 rounded-2xl bg-[#1c1612]/90 backdrop-blur-md border flex flex-col justify-between gap-5 ${
+             project.isLive
+             ? 'border-[#d89b52]/40'
+               : 'border-[#f5ead9]/15'
+               }`}
+                 >         
+            <div className="grid grid-cols-1 gap-6">
+                 <div className="w-full">
+            <ProjectCover project={project} />
+           </div>
 
-              <div className={`space-y-3 ${project.isLive ? 'lg:col-span-7' : ''}`}>
+                <div className="space-y-3">
                 <span className={`block font-mono text-xs ${project.isLive ? 'text-emerald-400' : 'text-[#d89b52]'}`}>
                   {project.isLive
                     ? `• ${project.status.toUpperCase()} • ${project.category.toUpperCase()}`
