@@ -20,11 +20,11 @@ export default function ProjectGallery({ shots }) {
       <figcaption className="text-sm text-[#d6c7b4]" aria-live="polite">
         <span className="text-[#d89b52] font-mono mr-3">{index + 1} / {shots.length}</span>{shot.caption}
       </figcaption>
-      <div className="flex gap-2">
+      <div className="flex gap-2 overflow-x-auto pb-2">
         {shots.map((image, i) => (
           <button key={image.src} type="button" aria-pressed={index === i}
-            onClick={() => select(i)} className="min-w-0 w-24 rounded-md border-2 border-transparent opacity-65 aria-pressed:border-[#d89b52] aria-pressed:opacity-100 hover:opacity-100">
-            <img className="w-full rounded aspect-video object-cover" src={image.src} alt={image.caption} />
+            onClick={() => select(i)} className="shrink-0 w-24 rounded-md border-2 border-transparent opacity-65 aria-pressed:border-[#d89b52] aria-pressed:opacity-100 hover:opacity-100">
+            <img loading="lazy" className="w-full rounded aspect-video object-cover" src={image.src} alt={image.caption} />
           </button>
         ))}
       </div>

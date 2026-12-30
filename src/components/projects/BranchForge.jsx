@@ -1,214 +1,128 @@
+
 import ProjectLayout from './ProjectLayout.jsx'
 
 export const project = {
   slug: 'branchforge',
-  status: 'Self-Hosted',
+  status: 'Live Deployed',
   category: 'Full-Stack',
-  isLive: false,
-  featured: false,
+  isLive: true,
+  featured: true,
 
   title: 'BranchForge',
   tagline: 'Distributed Version Control System & Code Collaboration Platform',
 
   myRole:
-    'Designed and developed the version control engine, custom CLI, synchronization protocol, repository hosting API and interactive developer workspace.',
+    'Solo project: designed and developed the custom version control engine, CLI, synchronization protocol, backend API, and collaborative developer workspace.',
 
   summary:
-    'A Git-inspired distributed version control system built from scratch using JavaScript and the MERN stack. Features a custom CLI, content-addressable storage, branching, three-way merging, remote synchronization, pull requests and ForgeLens, an interactive visualization tool that reveals how version control operations work internally.',
+    'A Git-inspired distributed version control platform built from first principles. Developers can manage repositories locally using a custom CLI, synchronize changes with remote repositories, collaborate through pull requests, resolve merge conflicts, and explore internal engine execution through ForgeLens.',
 
-  liveUrl: '',
-  repoUrl: import.meta.env.VITE_BRANCHFORGE_REPO_URL || '',
+  liveUrl: 'https://branchforge-lime.vercel.app/',
+  repoUrl: 'https://github.com/mehakbera30/BranchForge',
+  healthUrl: 'https://branchforge-api-mehakbera30.onrender.com/api/ready',
   videoUrl: '',
 
-  coverImage: '/images/projects/branchforge/dashboard.png',
-
+  coverImage: '/images/projects/branchforge/workbench.png',
   coverAlt:
-    'BranchForge developer dashboard with repositories and contribution analytics',
+    'BranchForge developer workspace displaying repository files, commit history, and code differences',
 
   screenshots: [
     {
-      src: '/images/projects/branchforge/landing.png',
+      src: '/images/projects/branchforge/workbench.png',
       caption:
-        'BranchForge landing page introducing the custom version control system',
+        'Repository workbench with file explorer, commit history, and code diff inspection',
     },
     {
-      src: '/images/projects/branchforge/dashboard.png',
+      src: '/images/projects/branchforge/graph.png',
       caption:
-        'Developer workspace with repositories, contribution heatmap and recent activity',
+        'Interactive commit graph showing repository history and connected commits',
     },
     {
-      src: '/images/projects/branchforge/commit-graph.png',
+      src: '/images/projects/branchforge/review.png',
       caption:
-        'Interactive commit graph displaying branch history and commit relationships',
+        'Pull request review interface with code changes and merge controls',
     },
     {
-      src: '/images/projects/branchforge/pull-requests.png',
+      src: '/images/projects/branchforge/merge.png',
       caption:
-        'Pull request management with code differences and inline reviews',
+        'Merged feature branch and commit history visualization',
     },
     {
-      src: '/images/projects/branchforge/forgelens.png',
+      src: '/images/projects/branchforge/conflict.png',
       caption:
-        'ForgeLens visualizer showing internal version control operations and state changes',
+        'Merge conflict detection when independent changes affect the same file',
+    },
+    {
+      src: '/images/projects/branchforge/resolved.png',
+      caption:
+        'Browser-based conflict resolution with validated changes ready to merge',
+    },
+    {
+      src: '/images/projects/branchforge/architecture.png',
+      caption:
+        'BranchForge architecture connecting local repositories, CLI, synchronization, and hosted workspace',
+    },
+    {
+      src: '/images/projects/branchforge/docs.png',
+      caption:
+        'Integrated documentation and getting-started guide',
     },
   ],
 
   previewTags: [
-    'Custom CLI',
     'Distributed VCS',
+    'Custom CLI',
     'ForgeLens',
+    'Git-Inspired Engine',
+    'Live Deployment',
   ],
 
   highlights: [
-    'Custom version control engine supporting initialization, staging, commits, branching, checkout, merging and repository verification.',
-
-    'SHA-256 content-addressable object storage with Zlib compression, deduplication and atomic filesystem writes.',
-
-    'Custom Myers and LCS diff algorithms with three-way merging and conflict detection.',
-
-    'Remote synchronization supporting push, fetch and clone with resumable transfers and non-fast-forward protection.',
-
-    'Interactive commit graph, Repository Time Machine and ForgeLens execution visualizer.',
-
-    'Collaborative pull requests with inline code reviews, conflict resolution and branch protection.',
-
-    'Five-level role-based access control with JWT authentication, email verification and personal access tokens.',
-
-    'Repository recovery mechanisms using operation locks, transaction journals and integrity verification.',
-
-    'Contribution heatmaps, repository statistics, activity tracking and storage analytics.',
+    'Built a custom version control engine supporting repository initialization, staging, commits, branching, checkout, merging, and integrity verification.',
+    'Implemented SHA-256 content-addressable object storage with Zlib compression, deduplication, and atomic filesystem writes.',
+    'Developed custom Myers and LCS diff algorithms with three-way merging and merge conflict detection.',
+    'Implemented remote synchronization supporting push, fetch, and clone with resumable transfers and non-fast-forward protection.',
+    'Created an interactive commit graph, Repository Time Machine, and ForgeLens engine execution visualizer.',
+    'Built collaborative pull requests with inline code reviews, conflict resolution, and branch protection.',
+    'Implemented authentication, email verification, JWT-based sessions, role-based access control, and personal access tokens.',
+    'Added repository recovery mechanisms using operation locks, transaction journals, and integrity verification.',
+    'Developed contribution heatmaps, repository statistics, activity tracking, and storage analytics.',
   ],
 
   challenge: {
     problem:
-      'Building a distributed version control system requires maintaining consistent repository history across multiple developers while preventing data loss, duplicate storage, conflicting updates and repository corruption during interrupted operations.',
+      'Building a distributed version control system requires maintaining consistent repository history across multiple developers while preventing data loss, duplicate storage, conflicting updates, and repository corruption during interrupted operations.',
 
     solution:
-      'Implemented an immutable content-addressable object store using SHA-256 hashing and Zlib compression. Represented commit history as a Directed Acyclic Graph (DAG), introduced compare-and-swap reference updates, and developed three-way merging, resumable synchronization and operation journaling to handle concurrent changes and interrupted operations.',
+      'Implemented an immutable content-addressable object store using SHA-256 hashing and Zlib compression. Represented commit history as a Directed Acyclic Graph, introduced compare-and-swap reference updates, and developed three-way merging, resumable synchronization, and operation journaling to handle concurrent changes and interrupted operations.',
 
     learning:
-      'Building version control from first principles helped me understand how graph traversal, hashing, filesystem operations, concurrency control and distributed synchronization work together. I also learned why immutable objects, atomic reference updates and recovery mechanisms are essential for maintaining repository integrity.',
+      'Building version control from first principles helped me understand how graph traversal, hashing, filesystem operations, concurrency control, and distributed synchronization work together. I also learned why immutable objects, atomic reference updates, and recovery mechanisms are essential for maintaining repository integrity.',
   },
 
-  architecture: [
-    {
-      step: '1. Custom CLI & Local Repository',
-
-      detail:
-        'The forge CLI processes developer commands using Commander.js and interacts with a custom local repository engine. Repository metadata, staging indexes, references and versioned objects are maintained inside the .forge directory.',
-    },
-
-    {
-      step: '2. Content-Addressable Storage',
-
-      detail:
-        'File contents are converted into blob objects, hashed using SHA-256 and compressed using Zlib. Tree objects represent directory snapshots, while commit objects connect snapshots to their parent history. Identical objects are reused to reduce duplicate storage.',
-    },
-
-    {
-      step: '3. Branching, Diff & Merge Engine',
-
-      detail:
-        'Branches maintain references to commits within a Directed Acyclic Graph. Myers and LCS algorithms calculate file differences, while common-ancestor traversal and three-way merging combine independent changes and identify conflicting edits.',
-    },
-
-    {
-      step: '4. Distributed Synchronization',
-
-      detail:
-        'The synchronization protocol identifies missing repository objects and transfers them through HTTP APIs in batches. Transfer sessions support interrupted uploads, while compare-and-swap checks prevent stale reference updates.',
-    },
-
-    {
-      step: '5. Backend API & Repository Hosting',
-
-      detail:
-        'Node.js and Express handle authentication, repository management, permissions, pull requests and synchronization. MongoDB stores application metadata, while a dedicated filesystem object store maintains versioned repository content.',
-    },
-
-    {
-      step: '6. Developer Workspace & ForgeLens',
-
-      detail:
-        'The React and Vite frontend provides repository browsing, commit visualization, pull request reviews, contribution analytics and conflict resolution. ForgeLens consumes recorded execution events to explain internal repository operations step by step.',
-    },
-  ],
-
-  roles: [
-    {
-      role: 'Developer & CLI',
-
-      points: [
-        'Initialize repositories and manage files using the custom forge CLI.',
-
-        'Stage changes, create commits and inspect repository history.',
-
-        'Create branches, switch between snapshots and merge changes.',
-
-        'Push, fetch and clone repositories through the remote synchronization protocol.',
-
-        'Inspect internal execution traces using ForgeLens and verify repository integrity.',
-      ],
-    },
-
-    {
-      role: 'Contributor & Reviewer',
-
-      points: [
-        'Create feature branches and submit pull requests.',
-
-        'Compare file changes using line-by-line code differences.',
-
-        'Add inline comments and participate in code reviews.',
-
-        'Resolve merge conflicts using the browser-based conflict resolution interface.',
-
-        'Explore commit history, repository activity and contribution statistics.',
-      ],
-    },
-
-    {
-      role: 'Repository Owner & Maintainer',
-
-      points: [
-        'Create and manage hosted repositories.',
-
-        'Manage collaborators and assign repository-level permissions.',
-
-        'Configure branch protection and control merge access according to assigned permissions.',
-
-        'Review incoming pull requests and manage repository issues.',
-
-        'Monitor repository activity, storage usage and contribution analytics.',
-      ],
-    },
-  ],
-
   stack: [
-    'React',
+    'React 19',
     'JavaScript',
     'Node.js',
-    'Express.js',
+    'Express 5',
     'MongoDB',
+    'Vite',
     'Docker',
   ],
 
   stackGroups: [
     {
       label: 'Frontend',
-
       items: [
         'React 19',
-        'JavaScript (ES6+)',
+        'JavaScript ES6+',
         'Vite',
         'CSS',
         'Server-Sent Events',
       ],
     },
-
     {
       label: 'Backend',
-
       items: [
         'Node.js',
         'Express 5',
@@ -218,12 +132,10 @@ export const project = {
         'Nodemailer',
       ],
     },
-
     {
       label: 'Version Control Engine',
-
       items: [
-        'Commander.js',
+        'Custom CLI',
         'Node.js File System',
         'SHA-256',
         'Zlib Compression',
@@ -231,10 +143,8 @@ export const project = {
         'Atomic Writes',
       ],
     },
-
     {
       label: 'Algorithms & Data Structures',
-
       items: [
         'Directed Acyclic Graph',
         'Merkle Trees',
@@ -246,10 +156,8 @@ export const project = {
         'Hashing',
       ],
     },
-
     {
       label: 'Distributed Systems',
-
       items: [
         'Remote Synchronization',
         'Resumable Transfers',
@@ -259,10 +167,8 @@ export const project = {
         'Repository Recovery',
       ],
     },
-
     {
       label: 'Authentication & Security',
-
       items: [
         'JWT',
         'Bcrypt',
@@ -273,10 +179,8 @@ export const project = {
         'Helmet',
       ],
     },
-
     {
       label: 'Testing & DevOps',
-
       items: [
         'Vitest',
         'Playwright',
@@ -285,6 +189,72 @@ export const project = {
         'Docker Compose',
         'npm Workspaces',
         'GitHub Actions',
+      ],
+    },
+  ],
+
+  architecture: [
+    {
+      step: '1. Custom CLI & Local Repository',
+      detail:
+        'The forge CLI processes developer commands and interacts with the custom repository engine. Repository metadata, staging indexes, references, and versioned objects are maintained inside the .forge directory.',
+    },
+    {
+      step: '2. Content-Addressable Storage',
+      detail:
+        'File contents are converted into blob objects, hashed using SHA-256, and compressed using Zlib. Tree objects represent directory snapshots, while commit objects connect snapshots to their parent history. Identical objects are reused to reduce duplicate storage.',
+    },
+    {
+      step: '3. Branching, Diff & Merge Engine',
+      detail:
+        'Branches maintain references to commits within a Directed Acyclic Graph. Myers and LCS algorithms calculate file differences, while common-ancestor traversal and three-way merging combine independent changes and identify conflicting edits.',
+    },
+    {
+      step: '4. Distributed Synchronization',
+      detail:
+        'The synchronization protocol identifies missing repository objects and transfers them through HTTP APIs in batches. Transfer sessions support interrupted uploads, while compare-and-swap checks prevent stale reference updates.',
+    },
+    {
+      step: '5. Backend API & Repository Hosting',
+      detail:
+        'Node.js and Express handle authentication, repository management, permissions, pull requests, and synchronization. MongoDB stores application metadata, while a dedicated filesystem object store maintains versioned repository content.',
+    },
+    {
+      step: '6. Developer Workspace & ForgeLens',
+      detail:
+        'The React and Vite frontend provides repository browsing, commit visualization, pull request reviews, contribution analytics, and conflict resolution. ForgeLens consumes recorded execution events to explain internal repository operations step by step.',
+    },
+  ],
+
+  roles: [
+    {
+      role: 'Developer & CLI',
+      points: [
+        'Initialize repositories and manage files using the custom forge CLI.',
+        'Stage changes, create commits, and inspect repository history.',
+        'Create branches, switch between snapshots, and merge changes.',
+        'Push, fetch, and clone repositories through the remote synchronization protocol.',
+        'Inspect internal execution traces using ForgeLens and verify repository integrity.',
+      ],
+    },
+    {
+      role: 'Contributor & Reviewer',
+      points: [
+        'Create feature branches and submit pull requests.',
+        'Compare file changes using line-by-line code differences.',
+        'Add inline comments and participate in code reviews.',
+        'Resolve merge conflicts using the browser-based conflict resolution interface.',
+        'Explore commit history, repository activity, and contribution statistics.',
+      ],
+    },
+    {
+      role: 'Repository Owner & Maintainer',
+      points: [
+        'Create and manage hosted repositories.',
+        'Manage collaborators and assign repository-level permissions.',
+        'Configure branch protection and control merge access according to assigned permissions.',
+        'Review incoming pull requests and manage repository issues.',
+        'Monitor repository activity, storage usage, and contribution analytics.',
       ],
     },
   ],
@@ -306,7 +276,7 @@ export const project = {
   ],
 
   note:
-    'BranchForge implements its own version control engine and repository format. Local version control operations work offline, while remote synchronization and collaborative features require the self-hosted backend.',
+    'The frontend is deployed on Vercel and the API on Render. Production persistence was verified by confirming that branch hashes remained unchanged after an API redeployment and that a fresh clone recovered all 22 objects across seven commits in the test repository.',
 }
 
 export default function BranchForge() {

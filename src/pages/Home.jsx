@@ -167,7 +167,11 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {PROJECTS.filter(project => project.featured).map((project) => (
+          {PROJECTS
+  .filter(project =>
+    ['with-u-sync', 'branchforge', 'flowstudio'].includes(project.slug)
+  )
+  .map((project) => (
             <article
               key={project.slug}
               className={`p-6 rounded-2xl bg-[#1c1612]/80 backdrop-blur-md border flex flex-col justify-between gap-5 ${
