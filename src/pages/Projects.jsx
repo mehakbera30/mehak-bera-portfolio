@@ -23,7 +23,7 @@ export default function Projects() {
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl font-bold">All Projects</h1>
           <p className="text-sm sm:text-base text-[#d6c7b4]">
-            Click any project to open its dedicated architecture &amp; engineering case study page.
+            Click any project to open its dedicated architecture engineering case study page.
           </p>
         </div>
 
@@ -121,7 +121,7 @@ export default function Projects() {
                   to={`/projects/${project.slug}`}
                   className="px-5 py-2.5 rounded-xl bg-[#d89b52] text-[#14100d] font-bold text-center"
                 >
-                  Open Project Page &rarr;
+                  Open Project Page 
                 </Link>
                 {project.liveUrl && (
                   <a
@@ -130,7 +130,7 @@ export default function Projects() {
                     rel="noreferrer"
                     className="px-5 py-2.5 rounded-xl bg-[#14100d] border border-[#f5ead9]/20 text-center hover:border-[#d89b52]"
                   >
-                    Live Demo &#8599;
+                    Live Demo 
                   </a>
                 )}
                 {project.repoUrl && (
@@ -141,7 +141,7 @@ export default function Projects() {
                     className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#14100d] border border-[#f5ead9]/20 hover:border-[#d89b52]"
                   >
                     <GitHubLogo className="w-4 h-4" />
-                    <span>GitHub Repo &#8599;</span>
+                    <span>GitHub Repo</span>
                   </a>
                 )}
               </div>
