@@ -41,12 +41,19 @@ export default function Home() {
             </h1>
 
             <p className="text-sm sm:text-base lg:text-lg text-[#dfd2c2] leading-relaxed max-w-3xl">
-              B.Tech CSE (Data Science) student at <strong className="text-[#f5ead9]">{PROFILE.college}</strong>{' '}
-              (CGPA <strong className="text-[#f5ead9]">{PROFILE.cgpa}</strong>), building MERN applications like{' '}
-              <strong className="text-[#f5ead9]">WithUSync / CareConnect</strong> and <strong className="text-[#f5ead9]">AidNexus</strong>{' '}
-              while solving <strong className="text-[#f5ead9]">250+ coding problems</strong> in C++ (CodeChef{' '}
-              <strong className="text-[#f5ead9]">1403 &bull; 2&#9733;</strong>).
-            </p>
+  B.Tech CSE (Data Science) student at{" "}
+  <strong className="text-[#f5ead9]">{PROFILE.college}</strong>{" "}
+  (CGPA <strong className="text-[#f5ead9]">{PROFILE.cgpa}</strong>),
+  passionate about software engineering, full-stack development, and
+  building scalable, real-world applications. Working on projects like{" "}
+  <strong className="text-[#f5ead9]">
+    BranchForge,FlowStudio, and WithUSync many more.
+  </strong>,
+  while strengthening problem-solving and algorithmic skills through{" "}
+  <strong className="text-[#f5ead9]">300+ coding problems</strong>{" "}
+  in C++ and competitive programming on CodeChef
+  (<strong className="text-[#f5ead9]">1403 Rating | 2★</strong>).
+</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3.5 pt-2 text-sm">
@@ -94,14 +101,10 @@ export default function Home() {
           <div className="space-y-3 text-sm">
             <div className="p-3.5 rounded-xl bg-[#14100d]/85 border border-[#f5ead9]/12 flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-2 text-[#b5a594]">
-                <img
-                  src="/images/withusync-logo.png"
-                  alt=""
-                  className="w-4 h-4 rounded object-contain bg-white/95 p-0.5"
-                />
-                Live Project
+                <CodeChefLogo className="w-4 h-4 text-[#d89b52]" />
+                LeetCode 
               </span>
-              <span className="font-semibold text-emerald-400">WithUSync (Vercel)</span>
+              <span className="font-semibold text-[#d89b52]">300+ Questions</span>
             </div>
             <div className="p-3.5 rounded-xl bg-[#14100d]/85 border border-[#f5ead9]/12 flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-2 text-[#b5a594]">
@@ -149,8 +152,18 @@ export default function Home() {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#14100d]/85 border border-[#f5ead9]/15 hover:border-[#d89b52]"
             >
               <LeetCodeLogo className="w-3.5 h-3.5 text-[#ffa116]" />
-              <span>LeetCode &#8599;</span>
+              <span>LeetCode </span>
             </a>
+            <a
+              href={'https://www.codechef.com/users/mehakbera05'}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#14100d]/85 border border-[#f5ead9]/15 hover:border-[#d89b52]"
+            >
+              <CodeChefLogo className="w-3.5 h-3.5 text-[#d89b52]" />
+              <span>Codechef </span>
+            </a>
+
           </div>
         </aside>
       </section>
@@ -236,7 +249,7 @@ export default function Home() {
                         : 'border-[#f5ead9]/20 text-[#f5ead9]'
                     }`}
                   >
-                    Case study &rarr;
+                    Case study
                   </Link>
                   {project.liveUrl && (
                     <a
@@ -245,7 +258,7 @@ export default function Home() {
                       rel="noreferrer"
                       className="px-4 py-2 rounded-lg bg-[#d89b52] text-[#14100d] text-xs sm:text-sm font-bold"
                     >
-                      Live Demo &#8599;
+                      Live Demo
                     </a>
                   )}
                   {project.repoUrl && (
@@ -299,10 +312,10 @@ export default function Home() {
       <section className="space-y-4 pb-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-serif text-2xl sm:text-3xl font-bold">
-            Internships, certifications &amp; achievements
+            Internships, certifications achievements
           </h2>
           <Link to="/education" className="text-sm text-[#d89b52] hover:underline">
-            Open Education &amp; Achievements &rarr;
+            Open Education  Achievements
           </Link>
         </div>
 
