@@ -179,7 +179,7 @@ export default function Contact() {
               </span>
 
               <span className="text-[#d89b52] font-semibold">
-                {PROFILE.codechefRating} ({PROFILE.codechefStars})
+                { href = "https://www.codechef.com/users/mehakbera05"} ({PROFILE.codechefStars})
               </span>
 
             </div>
